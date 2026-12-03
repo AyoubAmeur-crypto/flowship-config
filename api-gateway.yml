@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+
+            - id: user-service
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/users/**
+              filters:
+                - StripPrefix=1
+
+            - id: shipment-service
+              uri: lb://SHIPMENT-SERVICE
+              predicates:
+                - Path=/shipments/**
+              filters:
+                - StripPrefix=1
+
+            - id: tracking-service
+              uri: lb://TRACKING-SERVICE
+              predicates:
+                - Path=/tracking/**
+              filters:
+                - StripPrefix=1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+  endpoint:
+    gateway:
+      access: read-only
