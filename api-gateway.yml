@@ -11,9 +11,7 @@ spring:
             - id: user-service
               uri: lb://USER-SERVICE
               predicates:
-                - Path=/users/**
-              filters:
-                - StripPrefix=1
+                - Path=/user/**
 
             - id: shipment-service
               uri: lb://SHIPMENT-SERVICE
