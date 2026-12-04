@@ -5,25 +5,27 @@ spring:
   cloud:
     gateway:
       server:
-        webmvc:
+        webflux:
           routes:
 
             - id: user-service
               uri: lb://USER-SERVICE
               predicates:
-                - Path=/user/**
+                - Path=/user-service/**
+              filters:
+                - StripPrefix=1
 
             - id: shipment-service
               uri: lb://SHIPMENT-SERVICE
               predicates:
-                - Path=/shipments/**
+                - Path=/shipment-service/**
               filters:
                 - StripPrefix=1
 
             - id: tracking-service
               uri: lb://TRACKING-SERVICE
               predicates:
-                - Path=/tracking/**
+                - Path=/tracking-service/**
               filters:
                 - StripPrefix=1
 
